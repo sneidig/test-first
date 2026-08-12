@@ -1,0 +1,209 @@
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #273449;
+  --line: #334155;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #22c55e; /* TDD = green (red → GREEN → refactor) */
+  --accent-deep: #15803d;
+  --amber: #f59e0b;
+  --code-bg: #0b1424;
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(1200px 600px at 50% -10%, #16233f, var(--bg));
+  color: var(--text);
+  line-height: 1.5;
+}
+code, pre, .editor { font-family: ui-monospace, "Cascadia Code", "Fira Code", monospace; }
+
+.app {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 28px;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 28px 22px 72px;
+}
+
+/* ── rail ── */
+.rail { position: sticky; top: 24px; align-self: start; }
+.brand { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+.brand__sub { margin: 6px 0 20px; color: var(--muted); font-size: 13px; }
+.lessonlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lessonlink {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 9px 10px;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 13.5px;
+}
+.lessonlink:hover { color: var(--text); background: var(--surface); }
+.lessonlink--active { color: var(--text); background: var(--surface); border-color: var(--line); }
+.lessonlink__tick {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.lessonlink__tick.done { background: var(--accent); border-color: var(--accent); color: #06210f; }
+.rail__note { margin-top: 18px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+/* ── main ── */
+.main { display: grid; gap: 18px; min-width: 0; }
+.eyebrow {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--accent);
+}
+.prose p { margin: 8px 0; }
+.prose code {
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-size: 0.88em;
+}
+
+.concept {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.concept h2 { margin: 6px 0 8px; font-size: 19px; }
+.concept .prose { color: var(--text); }
+
+.spec {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.spec .prose { color: var(--text); font-size: 14.5px; }
+
+/* ── editor ── */
+.editorwrap { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+.editorbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+.editor {
+  display: block;
+  width: 100%;
+  min-height: 300px;
+  resize: vertical;
+  border: 0;
+  outline: none;
+  background: var(--code-bg);
+  color: var(--text);
+  padding: 14px 16px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  tab-size: 4;
+  white-space: pre;
+  overflow: auto;
+}
+
+/* ── buttons ── */
+.actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.btn {
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.06s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn--primary { background: var(--accent); color: #06210f; }
+.btn--primary:not(:disabled):hover { filter: brightness(1.08); }
+.btn--ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.btn--ghost:hover { color: var(--text); border-color: var(--muted); }
+.link { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 12px; }
+.link:hover { color: var(--text); }
+.donebadge { color: var(--accent); font-size: 13px; font-weight: 600; }
+
+/* ── checklist ── */
+.checklist {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+.checklist--pass { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.checklist__win { margin: 0 0 10px; color: var(--accent); font-weight: 600; }
+.checklist ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.checklist li { display: flex; gap: 10px; font-size: 14px; align-items: baseline; }
+.checklist .mark { flex-shrink: 0; font-weight: 700; }
+.checklist li.ok .mark { color: var(--accent); }
+.checklist li.no .mark { color: var(--muted); }
+.checklist li.no { color: var(--muted); }
+.checklist .hint { color: var(--amber); }
+
+/* ── model answer ── */
+.model {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+.model h3 { margin: 0 0 10px; font-size: 15px; }
+.model__code {
+  margin: 0 0 14px;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre;
+}
+.model__why { margin: 0; color: var(--text); font-size: 14px; line-height: 1.6; }
+.model__why code {
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-size: 0.88em;
+}
+
+/* ── nav ── */
+.nav { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+.nav__count { color: var(--muted); font-size: 13px; }
+
+@media (max-width: 720px) {
+  .app { grid-template-columns: 1fr; gap: 20px; }
+  .rail { position: static; }
+}
